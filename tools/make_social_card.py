@@ -129,7 +129,7 @@ def main() -> int:
     draw.line([(64, 506), (W - 64, 506)], fill=HAIRLINE, width=1)
 
     # Stats.
-    stats = [("10", "LAYERS"), ("180", "RULES"), ("6k+", "LINES"), ("5/5", "SMOKE TESTS")]
+    stats = [("10", "LAYERS"), ("181", "RULES"), ("5.5k", "LINES"), ("5/5", "SMOKE TESTS")]
     sx = 64
     value = font("segoeuib.ttf", 26)
     label = font("consola.ttf", 10)
