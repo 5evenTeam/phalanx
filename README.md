@@ -1,12 +1,12 @@
 # Phalanx
 
-[![Site](https://img.shields.io/badge/site-5eveteam.github.io%2Fphalanx-c7ff4a?style=flat-square&labelColor=0b1015)](https://5eveteam.github.io/phalanx/)
-[![Docs](https://img.shields.io/badge/docs-read-5ce1ff?style=flat-square&labelColor=0b1015)](https://5eveteam.github.io/phalanx/docs/)
+[![Site](https://img.shields.io/badge/site-5eventeam.github.io%2Fphalanx-c7ff4a?style=flat-square&labelColor=0b1015)](https://5eventeam.github.io/phalanx/)
+[![Docs](https://img.shields.io/badge/docs-read-5ce1ff?style=flat-square&labelColor=0b1015)](https://5eventeam.github.io/phalanx/docs/)
 [![Wiki](https://img.shields.io/badge/wiki-github-8b98a3?style=flat-square&labelColor=0b1015)](https://github.com/5evenTeam/phalanx/wiki)
-[![License](https://img.shields.io/badge/license-see%20terms-8b98a3?style=flat-square&labelColor=0b1015)](https://5eveteam.github.io/phalanx/terms.html)
+[![License](https://img.shields.io/badge/license-see%20terms-8b98a3?style=flat-square&labelColor=0b1015)](https://5eventeam.github.io/phalanx/terms.html)
 
-**Website:** <https://5eveteam.github.io/phalanx/> ·
-**Docs:** <https://5eveteam.github.io/phalanx/docs/> ·
+**Website:** <https://5eventeam.github.io/phalanx/> ·
+**Docs:** <https://5eventeam.github.io/phalanx/docs/> ·
 **Wiki:** <https://github.com/5evenTeam/phalanx/wiki>
 
 Phalanx is a Windows 11 x64 client-side anti-cheat stack: a user-mode agent, an
@@ -336,13 +336,13 @@ implementation; the server half is deliberately conservative.
 
 | Resource | Link |
 |---|---|
-| Documentation hub | <https://5eveteam.github.io/phalanx/docs/> |
+| Documentation hub | <https://5eventeam.github.io/phalanx/docs/> |
 | GitHub wiki | <https://github.com/5evenTeam/phalanx/wiki> |
 | Detection matrix | [docs/detection-matrix.md](docs/detection-matrix.md) |
 | Telemetry reference | [docs/telemetry.md](docs/telemetry.md) |
 | Security policy | [SECURITY.md](SECURITY.md) |
-| Terms of service | <https://5eveteam.github.io/phalanx/terms.html> |
-| Privacy and cookies | <https://5eveteam.github.io/phalanx/privacy.html> |
+| Terms of service | <https://5eventeam.github.io/phalanx/terms.html> |
+| Privacy and cookies | <https://5eventeam.github.io/phalanx/privacy.html> |
 
 The site is a dependency-free static build in `site/` and deploys to GitHub Pages
 through `.github/workflows/pages.yml`. Validate links and assets before pushing:
