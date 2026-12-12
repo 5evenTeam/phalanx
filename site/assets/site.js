@@ -87,7 +87,7 @@
     });
   }
 
-  document.querySelectorAll("[data-copy]").forEach(function (button) {
+  document.querySelectorAll("[data-copy], .copy-btn").forEach(function (button) {
     button.addEventListener("click", async function () {
       const targetSelector = button.getAttribute("data-copy");
       const target = targetSelector
@@ -100,8 +100,10 @@
         await navigator.clipboard.writeText(text);
         const previous = button.textContent;
         button.textContent = "Copied";
+        button.classList.add("is-copied");
         window.setTimeout(function () {
           button.textContent = previous;
+          button.classList.remove("is-copied");
         }, 1400);
       } catch {
         button.textContent = "Copy failed";

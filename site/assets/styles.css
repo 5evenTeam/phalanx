@@ -1088,6 +1088,30 @@ tbody tr:hover {
   color: var(--acid);
 }
 
+.copy-btn.is-copied {
+  border-color: rgba(199, 255, 74, 0.55);
+  color: var(--acid);
+  background: rgba(199, 255, 74, 0.08);
+}
+
+.docs-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(166, 194, 209, 0.22) transparent;
+}
+
+.docs-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.docs-sidebar::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(166, 194, 209, 0.22);
+}
+
+.docs-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 pre {
   margin: 0;
   padding: 20px;
