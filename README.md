@@ -351,6 +351,13 @@ through `.github/workflows/pages.yml`. Validate links and assets before pushing:
 python tools\check_site.py
 ```
 
+The wiki pages are versioned in `wiki/`. After the wiki has its first page, publish
+them with:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\push_wiki.ps1
+```
+
 ## Files
 
 ```
