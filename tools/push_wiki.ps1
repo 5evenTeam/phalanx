@@ -60,7 +60,7 @@ if (-not $changed) {
     exit 0
 }
 
-git -C $WorkDir -c user.name="5evenTeam" -c user.email="5even@users.noreply.github.com" `
+git -C $WorkDir -c user.name="5evenTeam" -c user.email="343108738+5evenTeam@users.noreply.github.com" `
     commit --quiet -m "Sync wiki pages from wiki/"
 git -C $WorkDir push --quiet origin HEAD
 if ($LASTEXITCODE -ne 0) {
