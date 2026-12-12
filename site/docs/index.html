@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — Phalanx</title>
+  <meta name="description" content="Phalanx documentation: build, agent CLI, detection layers, rules, kernel driver, telemetry, testing, and limitations.">
+  <meta name="theme-color" content="#06080b">
+  <link rel="canonical" href="https://5eveteam.github.io/phalanx/docs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Phalanx">
+  <meta property="og:title" content="Phalanx documentation">
+  <meta property="og:description" content="Build, operate, tune, and understand the Phalanx anti-cheat stack.">
+  <meta property="og:url" content="https://5eveteam.github.io/phalanx/docs/">
+  <meta property="og:image" content="https://5eveteam.github.io/phalanx/assets/social-card.png">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/consent.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-glow" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Phalanx home">
+        <img src="../assets/mark.svg" width="35" height="35" alt="">
+        <span class="brand-name">PHALANX</span>
+        <span class="brand-tag">/ DOCS</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="../index.html#layers">Layers</a>
+        <a href="../index.html#architecture">Architecture</a>
+        <a href="../index.html#coverage">Coverage</a>
+        <a class="is-active" href="index.html">Docs</a>
+        <a href="https://github.com/5evenTeam/phalanx/wiki">Wiki</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/5evenTeam/phalanx" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary btn-sm" href="#quick-start">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="docs-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Documentation · v1</p>
+        <h1>Build it. Tune it. Know its limits.</h1>
+        <p>Operational documentation for the Phalanx agent, detection database, optional kernel driver, and telemetry collector. Start with the architecture if you are evaluating the design; start with the quick start if you want a scan in the next five minutes.</p>
+        <div class="docs-meta">
+          <span class="tag tag-acid">Windows 11 x64</span>
+          <span class="tag">C++20 / MSVC</span>
+          <span class="tag">Python 3.9+</span>
+          <span class="tag">WDK optional</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs-shell">
+      <button class="docs-menu" type="button" data-docs-menu aria-expanded="false" aria-controls="docs-sidebar">On this page ☰</button>
+
+      <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar aria-label="Documentation navigation">
+        <h2>Start</h2>
+        <a href="#overview">Overview</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#build">Build from source</a>
+        <a href="#quick-start">Quick start</a>
+        <h2>Reference</h2>
+        <a href="#architecture">Architecture</a>
+        <a href="#cli">Agent CLI</a>
+        <a href="#layers">Detection layers</a>
+        <a href="#rules">Detection rules</a>
+        <a href="#driver">Kernel driver</a>
+        <a href="#telemetry">Telemetry</a>
+        <h2>Operations</h2>
+        <a href="#testing">Testing</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#limits">Limitations</a>
+        <h2>Project</h2>
+        <a href="https://github.com/5evenTeam/phalanx/wiki">GitHub wiki ↗</a>
+        <a href="https://github.com/5evenTeam/phalanx" rel="noopener">Source repository ↗</a>
+        <a href="../terms.html">Terms of service</a>
+        <a href="../privacy.html">Privacy &amp; cookies</a>
+      </aside>
+
+      <article class="docs-content">
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>Phalanx is a client-side anti-cheat stack for Windows 11 x64. It attaches to one protected game process, captures an executable-section baseline, and runs ten timed scan stages on a schedule. Findings are weighted, deduplicated, written as JSONL, and optionally uploaded to a collector.</p>
+          <p>The design is deliberately split three ways:</p>
+          <ul>
+            <li><strong>Agent</strong> — user-mode observation, rule matching, PE parsing, hook comparison, risk scoring, and optional local enforcement.</li>
+            <li><strong>Driver</strong> — optional WDM component for read-only target memory, module and driver inventory, target-scoped image events, and handle-right stripping.</li>
+            <li><strong>Collector</strong> — stdlib Python HTTP service and SQLite store that aggregates risk and exposes a dashboard and JSON API.</li>
+          </ul>
+          <div class="callout">
+            <span class="callout-bar" aria-hidden="true"></span>
+            <div>
+              <h3>Evidence, not proof</h3>
+              <p>A finding means a host artifact matched a rule or invariant. It does not by itself prove cheating. Use telemetry correlation and human review before a ban, especially for heuristic rules.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="requirements">
+          <h2>Requirements</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Component</th><th>Requirement</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Operating system</strong>Windows 11 x64</td><td>Windows 10 2004+ for the driver path. The user-mode agent is the primary target.</td></tr>
+                <tr><td><strong>Compiler</strong>MSVC</td><td>Visual Studio 2022 or 2026 with the Desktop C++ workload and Windows SDK.</td></tr>
+                <tr><td><strong>Build</strong>CMake</td><td>3.20 or newer. The workspace was built with CMake 4.4 and Visual Studio 18.</td></tr>
+                <tr><td><strong>Driver</strong>WDK</td><td>Optional. Install the WDK matching SDK 10.0.26100.0 to build <code>phalanx.sys</code>.</td></tr>
+                <tr><td><strong>Collector</strong>Python</td><td>3.9+ with only the standard library. No packages to install.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The agent links <code>bcrypt</code>, <code>wintrust</code>, <code>crypt32</code>, <code>winhttp</code>, <code>psapi</code>, and <code>advapi32</code>.</p>
+        </section>
+
+        <section id="build">
+          <h2>Build from source</h2>
+          <p>From the repository's <code>phalanx</code> directory:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1</pre>
+          </div>
+          <p>Outputs:</p>
+          <div class="code-card">
+            <div class="code-head"><span>build\Release</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>phalanx_agent.exe
+phalanx_test_target.exe
+phalanx_test_handle.exe
+rules\detections.tsv</pre>
+          </div>
+          <p>Using CMake directly:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>cmake -S . -B build -G "Visual Studio 18 2026" -A x64
+cmake --build build --config Release --parallel</pre>
+          </div>
+          <p>The kernel component is a separate build because it requires the WDK:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>powershell -NoProfile -ExecutionPolicy Bypass -File driver\build_driver.ps1</pre>
+          </div>
+          <div class="callout">
+            <span class="callout-bar" aria-hidden="true"></span>
+            <div>
+              <h3>No WDK? Build the agent only.</h3>
+              <p>That is a supported deployment. The agent falls back to <code>ReadProcessMemory</code> and Toolhelp. Handle stripping and load-time image events require the driver.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quick-start">
+          <h2>Quick start</h2>
+          <p>Protect a game by image name and write a local evidence log:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>.\build\Release\phalanx_agent.exe --process game.exe --report game.jsonl</pre>
+          </div>
+          <p>Protect an existing PID once, with every user-mode layer enabled:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>.\build\Release\phalanx_agent.exe --pid 1234 --once --report scan.jsonl --verbose</pre>
+          </div>
+          <p>Run continuously and upload to a collector:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>.\build\Release\phalanx_agent.exe --process game.exe `
+  --interval 5 --pages 128 `
+  --webhook https://collector.example/ingest --token $env:PHALANX_TOKEN `
+  --player alice</pre>
+          </div>
+          <p>Enable local enforcement at risk 900:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>.\build\Release\phalanx_agent.exe --process game.exe --enforce --threshold 900</pre>
+          </div>
+          <p>Run the collector:</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>python server\phalanx_server.py --db phalanx.sqlite3 --port 8787 --token secret</pre>
+          </div>
+          <p>Open <code>http://127.0.0.1:8787/</code> for the dashboard. Ingest is <code>POST /ingest</code> with <code>Authorization: Bearer secret</code> when a token is configured.</p>
+        </section>
+
+        <section id="architecture">
+          <h2>Architecture</h2>
+          <h3>Scan cycle</h3>
+          <p>Each cycle resolves the target, captures or reuses an executable-section baseline, then runs the enabled stages in order. The smoke run on this workspace completes in roughly 220 ms of scan time; the collector and process startup add the rest.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Stage</th><th>Work</th><th>Typical</th></tr></thead>
+              <tbody>
+                <tr><td>debugger</td><td>Debug port, debug object, PEB flag, break-in patch</td><td>0 ms</td></tr>
+                <tr><td>modules</td><td>Module inventory, signatures, path rules, unbacked images</td><td>2–4 ms</td></tr>
+                <tr><td>regions</td><td>VirtualQuery walk, RWX, private executable, manual maps</td><td>1–2 ms</td></tr>
+                <tr><td>hooks</td><td>Inline export comparison and IAT slot validation</td><td>8–10 ms</td></tr>
+                <tr><td>threads</td><td>Thread start provenance and debug registers</td><td>40 ms</td></tr>
+                <tr><td>handles</td><td>System handle table, process-object filter, owner resolution</td><td>30 ms</td></tr>
+                <tr><td>processes</td><td>Host inventory, signatures, hashes, deep path sweep</td><td>20–35 ms</td></tr>
+                <tr><td>kernel</td><td>Driver inventory, BYOVD, image events, signature state</td><td>0–10 ms</td></tr>
+                <tr><td>integrity</td><td>Round-robin executable-section hashes</td><td>85–100 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Timings are from the included smoke target on an otherwise idle host. They are not a benchmark.</p>
+
+          <h3>Trust boundaries</h3>
+          <p>The driver's device is <code>\Device\Phalanx</code> with symlink <code>\??\Phalanx</code> and user path <code>\\.\Phalanx</code>. Its security descriptor is <code>D:P(A;;GA;;;SY)(A;;GA;;;BA)</code>, so the agent needs elevation or a SYSTEM service account.</p>
+          <p>The driver never writes target memory and never exposes arbitrary process termination. The collector never sends commands to clients. Local enforcement is an explicit agent flag.</p>
+        </section>
+
+        <section id="cli">
+          <h2>Agent CLI</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Flag</th><th>Meaning</th><th>Default</th></tr></thead>
+              <tbody>
+                <tr><td><code>--process &lt;name&gt;</code></td><td>Image name or glob, case-insensitive</td><td>—</td></tr>
+                <tr><td><code>--pid &lt;n&gt;</code></td><td>Protect an explicit process id</td><td>—</td></tr>
+                <tr><td><code>--wait &lt;seconds&gt;</code></td><td>Wait for the target to appear</td><td>300</td></tr>
+                <tr><td><code>--rules &lt;path&gt;</code></td><td>Detection database</td><td><code>rules\detections.tsv</code></td></tr>
+                <tr><td><code>--interval &lt;seconds&gt;</code></td><td>Scan period</td><td>10</td></tr>
+                <tr><td><code>--pages &lt;n&gt;</code></td><td>Integrity blocks per module per cycle; 0 = all</td><td>64</td></tr>
+                <tr><td><code>--deep</code></td><td>Aggressive host-wide path and unsigned sweep</td><td>off</td></tr>
+                <tr><td><code>--no-handles</code></td><td>Disable handle-table inspection</td><td>off</td></tr>
+                <tr><td><code>--no-threads</code></td><td>Disable thread and debug-register inspection</td><td>off</td></tr>
+                <tr><td><code>--no-regions</code></td><td>Disable executable-region inspection</td><td>off</td></tr>
+                <tr><td><code>--no-hooks</code></td><td>Disable inline and IAT hook inspection</td><td>off</td></tr>
+                <tr><td><code>--no-kernel</code></td><td>Disable driver and BYOVD inspection</td><td>off</td></tr>
+                <tr><td><code>--no-driver</code></td><td>User-mode only; do not open <code>\\.\Phalanx</code></td><td>off</td></tr>
+                <tr><td><code>--no-strip</code></td><td>Do not ask the driver to strip handle rights</td><td>off</td></tr>
+                <tr><td><code>--report &lt;path&gt;</code></td><td>JSONL evidence file</td><td><code>phalanx-report.jsonl</code></td></tr>
+                <tr><td><code>--webhook &lt;url&gt;</code></td><td>POST batches to a collector; HTTPS supported</td><td>—</td></tr>
+                <tr><td><code>--token &lt;token&gt;</code></td><td>Bearer token for the webhook</td><td>—</td></tr>
+                <tr><td><code>--player &lt;id&gt;</code></td><td>Player or session identifier in every event</td><td>—</td></tr>
+                <tr><td><code>--enforce</code></td><td>Terminate the target at the risk threshold</td><td>off</td></tr>
+                <tr><td><code>--threshold &lt;n&gt;</code></td><td>Enforcement score</td><td>900</td></tr>
+                <tr><td><code>--once</code></td><td>Scan once and exit</td><td>off</td></tr>
+                <tr><td><code>--verbose</code></td><td>Print stages, timings, and repeated findings</td><td>off</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Exit codes: <code>0</code> success, <code>1</code> target or runtime error, <code>2</code> bad arguments.</p>
+        </section>
+
+        <section id="layers">
+          <h2>Detection layers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rule family</th><th>What it observes</th><th>Coverage</th></tr></thead>
+              <tbody>
+                <tr><td><code>process.*</code></td><td>Known cheat tools, debuggers, injectors, Frida, hash matches, host tooling</td><td><span class="status status-direct">direct</span></td></tr>
+                <tr><td><code>handle.*</code></td><td>External write, inject, duplicate, and suspend rights against the target</td><td><span class="status status-direct">direct</span></td></tr>
+                <tr><td><code>debug.*</code></td><td>Debug port/object, PEB flag, remote break-in patch</td><td><span class="status status-direct">direct</span></td></tr>
+                <tr><td><code>module.*</code></td><td>Signature, path, unbacked image, missing file</td><td><span class="status status-heuristic">mixed</span></td></tr>
+                <tr><td><code>memory.*</code></td><td>RWX, private executable, manual map, unlisted image, mapped temp file</td><td><span class="status status-heuristic">mixed</span></td></tr>
+                <tr><td><code>hook.*</code></td><td>Inline export patches and IAT redirects outside modules</td><td><span class="status status-direct">direct</span></td></tr>
+                <tr><td><code>thread.*</code></td><td>Start address outside modules, hardware breakpoints</td><td><span class="status status-direct">direct</span></td></tr>
+                <tr><td><code>driver.*</code></td><td>Loaded drivers, BYOVD names, signature status</td><td><span class="status status-direct">direct</span></td></tr>
+                <tr><td><code>memory.integrity</code></td><td>Executable-section hashes against the captured baseline</td><td><span class="status status-direct">direct</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>See the <a href="https://github.com/5evenTeam/phalanx/blob/main/docs/detection-matrix.md">detection matrix</a> for the per-technique breakdown, including EAT hooks, managed assemblies, early-boot injection, and signed loaders that the shipped detectors do not cover.</p>
+        </section>
+
+        <section id="rules">
+          <h2>Detection rules</h2>
+          <p>The database is tab-separated. Blank lines and lines starting with <code>#</code> are ignored.</p>
+          <div class="code-card">
+            <div class="code-head"><span>format</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>kind&#9;pattern&#9;severity(1-5)&#9;confidence(1-100)&#9;description</pre>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kind</th><th>Match</th></tr></thead>
+              <tbody>
+                <tr><td><code>process</code></td><td>Image name, glob <code>*</code> / <code>?</code>, case-insensitive</td></tr>
+                <tr><td><code>module</code></td><td>Module base name, glob</td></tr>
+                <tr><td><code>driver</code></td><td><code>.sys</code> base name, glob</td></tr>
+                <tr><td><code>hash</code></td><td>Lowercase SHA-256 of a process image</td></tr>
+                <tr><td><code>path</code></td><td>Lowercased full path substring</td></tr>
+                <tr><td><code>allow-process</code> / <code>allow-module</code></td><td>Glob allowlist</td></tr>
+                <tr><td><code>allow-signer</code></td><td>Authenticode signer substring</td></tr>
+                <tr><td><code>allow-path</code></td><td>Path substring allowlist</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Tuning</h3>
+          <p>Every shipped signature is a false-positive decision as much as a detection decision. Overlays, capture tools, accessibility software, debug builds, and game-specific launchers need allowlist entries. The game installation directory is trusted for location rules but still covered by signature, hash, hook, and region checks.</p>
+          <div class="code-card">
+            <div class="code-head"><span>example entries</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><span class="c"># tab-separated, not spaces</span>
+process&#9;cheatengine-x86_64.exe&#9;5&#9;95&#9;Cheat Engine
+module&#9;frida-agent*.dll&#9;5&#9;95&#9;Frida agent
+allow-process&#9;obs64.exe&#9;0&#9;0&#9;OBS Studio
+allow-signer&#9;Microsoft Windows&#9;0&#9;0&#9;Microsoft binaries</pre>
+          </div>
+          <p>Run with <code>--verbose</code> during a tuning pass. A normal run prints only target-relevant findings; host-scope observations stay in the report at low severity.</p>
+        </section>
+
+        <section id="driver">
+          <h2>Kernel driver</h2>
+          <p><code>phalanx.sys</code> is a WDM driver exposing an admin-only device. It provides:</p>
+          <ul>
+            <li><code>PHALANX_IOCTL_SET_TARGET</code> / <code>CLEAR_TARGET</code> — select exactly one PID.</li>
+            <li><code>PHALANX_IOCTL_READ_MEMORY</code> — read-only copy from that PID, 64 KiB maximum.</li>
+            <li><code>PHALANX_IOCTL_ENUM_MODULES</code> — PEB <code>InMemoryOrderModuleList</code> walk.</li>
+            <li><code>PHALANX_IOCTL_ENUM_DRIVERS</code> — <code>SystemModuleInformation</code> inventory.</li>
+            <li><code>PHALANX_IOCTL_IMAGE_EVENTS</code> — ring of 256 target-scoped load-image notifications.</li>
+            <li><code>PHALANX_IOCTL_QUERY_STATE</code> — ABI, target, callback status.</li>
+          </ul>
+          <p><code>ObRegisterCallbacks</code> strips <code>PROCESS_VM_WRITE</code>, <code>PROCESS_VM_OPERATION</code>, <code>PROCESS_CREATE_THREAD</code>, <code>PROCESS_SUSPEND_RESUME</code>, <code>PROCESS_DUP_HANDLE</code>, and <code>PROCESS_SET_INFORMATION</code> from non-kernel opens of the protected process, plus context and suspend rights on its threads. The agent's own PID is exempt.</p>
+          <h3>Build and install</h3>
+          <div class="code-card">
+            <div class="code-head"><span>powershell · lab VM</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><span class="c"># test signing; Secure Boot off; reboot after</span>
+bcdedit /set testsigning on
+
+powershell -NoProfile -ExecutionPolicy Bypass -File driver\build_driver.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File driver\install.ps1</pre>
+          </div>
+          <p>Production loading requires an EV/WHQL-signed driver. The driver refuses PIDs 0 and 4, and every read is bounded to the configured PID. It is an inspection component, not a general-purpose kernel read/write service.</p>
+          <div class="callout">
+            <span class="callout-bar" aria-hidden="true"></span>
+            <div>
+              <h3>Build status</h3>
+              <p>The driver source in this repository has not been compiled in the authoring workspace because the WDK is absent. Build it against the WDK matching SDK 10.0.26100.0 before loading. Test-signed kernel code can bugcheck the host; use a VM snapshot.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="telemetry">
+          <h2>Telemetry</h2>
+          <p>Each event is one JSON object per line:</p>
+          <div class="code-card">
+            <div class="code-head"><span>jsonl</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>{
+  "schema": "phalanx.event/1",
+  "session": "70394BFC-9C76-4CD9-A53A-C6ECC232C87B",
+  "ts": "2026-12-12T18:49:10.335Z",
+  "target": "game.exe",
+  "target_pid": 4242,
+  "player": "alice",
+  "type": "finding",
+  "finding": {
+    "rule_id": "memory.rwx",
+    "category": "memory",
+    "severity": 4,
+    "confidence": 90,
+    "weight": 360,
+    "host_scope": false,
+    "subject": "private executable memory @ 0x1D9F5E80000",
+    "detail": "Writable and executable private memory",
+    "evidence": { "base": "0x1D9F5E80000", "protect": "0x40" }
+  }
+}</pre>
+          </div>
+          <h3>Risk</h3>
+          <p><code>weight = severity * confidence</code>. Session risk is the sum of distinct finding weights. Host-scope findings contribute only at severity 4 or higher, so an unrelated unsigned portable app cannot terminate the game.</p>
+          <p>The default enforcement threshold is <code>900</code>. The collector computes the same score per session and aggregates lifetime and peak risk per player. Default review and ban thresholds are <code>900</code> and <code>1800</code> lifetime risk; both are CLI options.</p>
+          <h3>Collector endpoints</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>POST /ingest</code></td><td>Batch or single event; optional Bearer token</td></tr>
+                <tr><td><code>GET /players</code></td><td>Lifetime and peak-session risk per player</td></tr>
+                <tr><td><code>GET /players/&lt;name&gt;</code></td><td>Sessions and latest findings</td></tr>
+                <tr><td><code>GET /sessions/&lt;id&gt;</code></td><td>One session with evidence</td></tr>
+                <tr><td><code>GET /events?limit=N</code></td><td>JSONL export, newest first</td></tr>
+                <tr><td><code>GET /healthz</code></td><td>Liveness</td></tr>
+                <tr><td><code>GET /</code></td><td>HTML dashboard</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Batches are capped at 5000 events and 8 MiB. Failed delivery keeps up to 500 queued events and retries next cycle. WinHTTP timeouts are three seconds per phase. The server deduplicates by session, rule, subject, address/base, and target PID, so replaying a batch is safe.</p>
+        </section>
+
+        <section id="testing">
+          <h2>Testing</h2>
+          <p>The smoke test starts a benign target, simulates an RWX cheat page and a thread outside every module, starts a second process holding a write handle to the target, scans once, validates JSONL, and asserts three detections.</p>
+          <div class="code-card">
+            <div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre>powershell -NoProfile -ExecutionPolicy Bypass -File run_smoke.ps1</pre>
+          </div>
+          <p>Expected output includes <code>memory.rwx</code>, <code>thread.unbacked_start</code>, and <code>handle.injection</code>. The report is written to <code>build\smoke-report.jsonl</code>. The run also detects <code>memory.private_exec</code> from the target's normal runtime behavior, which is why the smoke intentionally asserts a subset rather than an exact finding count.</p>
+          <p>The collector can be checked manually: start it on a spare port, <code>POST</code> a batch to <code>/ingest</code>, then read <code>/players</code>. The repository's server test used a local SQLite file and bearer token.</p>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+          <h3>The agent waits for the target</h3>
+          <p>Use <code>--process</code> with the image name exactly as it appears in Task Manager, or pass <code>--pid</code>. The default wait is 300 seconds; shorten it with <code>--wait</code> in scripts.</p>
+          <h3>“driver device unavailable”</h3>
+          <p>The driver is not installed, the agent is not elevated, or the service is stopped. Run the agent as administrator. The device security descriptor grants access to <code>SYSTEM</code> and <code>BUILTIN\Administrators</code> only. The agent continues in user mode if you pass <code>--no-driver</code>.</p>
+          <h3>Too many handle findings</h3>
+          <p>Overlays, capture tools, accessibility software, and launchers can legitimately hold handles. Console hosts and the agent's ancestor chain are exempt. Add an <code>allow-process</code> rule for anything else that is trusted in your environment.</p>
+          <h3>Unity or JIT titles produce RWX noise</h3>
+          <p>JIT runtimes create executable private memory by design. The scanner downgrades known JIT processes, but game-specific runtimes may still need a rule or allowlist. Do not enforce on <code>memory.private_exec</code> alone.</p>
+          <h3>Packed games fail the integrity baseline</h3>
+          <p>A self-modifying or packed title can diverge from its on-disk image at baseline. The agent emits <code>memory.baseline_disk_mismatch</code> once at severity 2 as context. It is not a kick by itself. Baseline matching is per build; re-derive after every game update.</p>
+        </section>
+
+        <section id="limits">
+          <h2>Limitations</h2>
+          <p>Client-side evidence is not proof, and no client agent can detect everything. The deliberate gaps:</p>
+          <ul>
+            <li><strong>DMA hardware</strong> — PCIe capture devices read physical memory outside the CPU. A guest OS cannot see it. Server behavior and physical event security are the only defenses.</li>
+            <li><strong>Hypervisor cheats</strong> — code below the OS can blind or lie to a guest agent. Measured boot, TPM attestation, and server authority reduce this.</li>
+            <li><strong>Kernel-mode cheats</strong> — a compromised kernel can unlink callbacks, patch the agent, or hide memory. The optional driver raises the cost but does not make a compromised kernel trustworthy.</li>
+            <li><strong>Input hardware</strong> — KMBox, Arduino HID, and hardware macros inject at the USB level. Process, memory, and handle checks do not see them.</li>
+            <li><strong>Server-authoritative cheats</strong> — packet manipulation, remote aim assistance, and game-state exploits need server validation.</li>
+            <li><strong>Signed loaders</strong> — a valid certificate evades signer allowlists and hash rules until the sample is known. Behavior and telemetry correlation carry those cases.</li>
+            <li><strong>False positives</strong> — path, unsigned-module, and handle rules are inherently contextual. Ship a tuning pass before enforcement and keep a human in the ban loop.</li>
+          </ul>
+          <p>The honest deployment model is: client detects and reports, server correlates and decides, and a human reviews bans. Phalanx gives the client half a strong implementation; the server half is deliberately conservative.</p>
+        </section>
+      </article>
+
+      <aside class="docs-aside">
+        <h2>At a glance</h2>
+        <a href="#quick-start">Quick start</a>
+        <a href="#cli">CLI flags</a>
+        <a href="#rules">Rule format</a>
+        <a href="#telemetry">Event schema</a>
+        <a href="#driver">IOCTL surface</a>
+        <a href="#limits">Blind spots</a>
+        <hr>
+        <a href="https://github.com/5evenTeam/phalanx/wiki">Wiki ↗</a>
+        <a href="https://github.com/5evenTeam/phalanx" rel="noopener">GitHub ↗</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Phalanx home">
+            <img src="../assets/mark.svg" width="35" height="35" alt="">
+            <span class="brand-name">PHALANX</span>
+          </a>
+          <p>Client-side anti-cheat built as an evidence pipeline: observe, score, correlate, decide.</p>
+          <span class="footer-status">Reference implementation · Windows 11 x64</span>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="#overview">Overview</a>
+          <a href="#build">Build</a>
+          <a href="#cli">CLI</a>
+          <a href="#telemetry">Telemetry</a>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="https://github.com/5evenTeam/phalanx" rel="noopener">GitHub</a>
+          <a href="https://github.com/5evenTeam/phalanx/wiki">Wiki</a>
+          <a href="https://github.com/5evenTeam/phalanx/blob/main/docs/detection-matrix.md" rel="noopener">Detection matrix</a>
+          <a href="https://github.com/5evenTeam/phalanx/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="../terms.html">Terms of service</a>
+          <a href="../privacy.html">Privacy &amp; cookies</a>
+          <button class="link-btn" type="button" data-cookie-settings>Cookie settings</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 5evenTeam. All rights reserved.</span>
+        <span>Built for authorized game-security testing. No warranty.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

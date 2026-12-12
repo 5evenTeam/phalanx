@@ -1,0 +1,129 @@
+# Phalanx detection database
+# Columns: kind <TAB> pattern <TAB> severity(1-5) <TAB> confidence(1-100) <TAB> description
+# Patterns are case-insensitive. process/module/driver/allow-* use glob (* and ?).
+# hash is a lowercase SHA-256. path is a substring match.
+# This file is operator-controlled; tune it per game and per false-positive budget.
+
+# ---- tools commonly used to build or run cheats -------------------------
+process	cheatengine-x86_64.exe	5	95	Cheat Engine
+process	cheatengine.exe	5	95	Cheat Engine
+process	cheatengine-x86_64.*	4	90	Cheat Engine component
+process	x64dbg.exe	3	80	x64dbg debugger
+process	x32dbg.exe	3	80	x32dbg debugger
+process	ollydbg.exe	4	85	OllyDbg debugger
+process	windbg.exe	3	70	WinDbg debugger
+process	scylla.exe	4	85	Scylla import reconstructor
+process	scylla_x64.exe	4	85	Scylla import reconstructor
+process	processhacker.exe	3	65	Process Hacker
+process	systeminformer.exe	3	65	System Informer
+process	frida-server.exe	5	95	Frida instrumentation server
+process	frida-helper.exe	4	85	Frida helper
+process	frida-inject.exe	5	95	Frida injector
+process	extreme injector*.exe	4	90	DLL injector
+process	sharpinjector.exe	4	90	DLL injector
+process	ida64.exe	2	50	IDA Pro
+process	ida.exe	2	50	IDA Pro
+process	ghidraRun.exe	2	40	Ghidra
+process	dnspy.exe	2	55	dnSpy decompiler
+process	ilspy.exe	2	45	ILSpy
+
+# ---- instrumentation and cheat modules ----------------------------------
+module	frida-agent.dll	5	95	Frida agent
+module	frida-agent-64.dll	5	95	Frida agent
+module	frida-agent-32.dll	5	95	Frida agent
+module	frida-gadget.dll	5	95	Frida gadget
+module	frida-gadget-64.dll	5	95	Frida gadget
+module	speedhack*.dll	4	90	Speedhack module
+module	cheatengine*.dll	4	85	Cheat Engine module
+module	dbk*.dll	3	70	Cheat Engine support module
+module	*aimbot*.dll	4	80	Module named as an aimbot
+module	*wallhack*.dll	4	80	Module named as a wallhack
+module	*triggerbot*.dll	4	80	Module named as a triggerbot
+module	*spinbot*.dll	4	80	Module named as a spinbot
+
+# ---- loaded-module paths ------------------------------------------------
+path	\cheats\	4	85	Module loaded from a cheats directory
+path	\cheat\	3	70	Module loaded from a cheat directory
+path	\injector\	4	80	Module loaded from an injector directory
+path	\downloads\	3	65	Module loaded from Downloads
+path	\temp\	3	65	Module loaded from Temp
+path	\public\	3	65	Module loaded from Public
+path	\$recycle.bin\	4	80	Module loaded from the recycle bin
+
+# ---- known vulnerable / abused kernel drivers (BYOVD) -------------------
+driver	iqvw64e.sys	5	95	Intel network diagnostics (CVE-2015-2291)
+driver	gdrv.sys	5	95	Gigabyte driver (arbitrary physical memory)
+driver	gdrv2.sys	5	95	Gigabyte driver (arbitrary physical memory)
+driver	rtcore64.sys	5	95	MSI Afterburner RTCore64 (CVE-2019-16098)
+driver	msio64.sys	5	90	MSI IO driver
+driver	msio32.sys	5	90	MSI IO driver
+driver	kprocesshacker.sys	5	90	Process Hacker kernel driver
+driver	winio64.sys	5	90	WinIO port I/O driver
+driver	winio32.sys	5	90	WinIO port I/O driver
+driver	winring0.sys	5	90	WinRing0 port I/O driver
+driver	winring0x64.sys	5	90	WinRing0 port I/O driver
+driver	winring0_1_2_0.sys	5	90	WinRing0 port I/O driver
+driver	dbk64.sys	5	95	Cheat Engine kernel driver
+driver	dbk32.sys	5	95	Cheat Engine kernel driver
+driver	physmem.sys	5	90	Physical memory driver
+driver	dbutil_2_3.sys	5	95	Dell BIOS utility (CVE-2021-21551)
+driver	ene.sys	4	85	ENE Technology driver (CVE-2018-4183)
+driver	asusio.sys	4	85	ASUS IO driver
+driver	asusio2.sys	4	85	ASUS IO driver
+driver	asio.sys	4	85	ASUS IO driver
+driver	asio2.sys	4	85	ASUS IO driver
+driver	asio3.sys	4	85	ASUS IO driver
+driver	iomap64.sys	4	85	ASUS IO driver
+driver	iomap32.sys	4	85	ASUS IO driver
+driver	nvoclock.sys	4	80	NVIDIA clock driver
+driver	atszio.sys	4	80	ATI/AMD IO driver
+driver	gpcidrv.sys	4	80	Gigabyte IO driver
+driver	gpcidrv64.sys	4	80	Gigabyte IO driver
+driver	semav6msr64.sys	4	80	MSR access driver
+driver	speedfan.sys	4	80	SpeedFan driver
+driver	cpuz*.sys	3	60	CPU-Z hardware access driver
+driver	inpoutx64.sys	4	85	Port I/O driver
+driver	inpout32.sys	4	85	Port I/O driver
+
+# ---- signed overlay / capture components --------------------------------
+# These are legitimate products that inject into games. Presence alone is
+# allowed; dangerous handle access is still reported, at reduced confidence.
+allow-process	steam.exe	0	0	Steam
+allow-process	steamwebhelper.exe	0	0	Steam
+allow-process	gameoverlayui.exe	0	0	Steam overlay
+allow-process	discord.exe	0	0	Discord overlay
+allow-process	nvcontainer.exe	0	0	NVIDIA container
+allow-process	nvsphelper64.exe	0	0	NVIDIA overlay
+allow-process	nvidia share.exe	0	0	NVIDIA Share
+allow-process	obs64.exe	0	0	OBS Studio
+allow-process	obs32.exe	0	0	OBS Studio
+allow-process	rtss.exe	0	0	RivaTuner
+allow-process	rtsshooksloader64.exe	0	0	RivaTuner hooks
+allow-process	msiafterburner.exe	0	0	MSI Afterburner
+allow-process	fraps.exe	0	0	Fraps
+allow-process	medal.exe	0	0	Medal
+allow-process	overwolf.exe	0	0	Overwolf
+allow-process	overwolfbrowser.exe	0	0	Overwolf
+allow-process	gamebar.exe	0	0	Xbox Game Bar
+allow-process	applicationframehost.exe	0	0	UWP host
+allow-module	gameoverlayrenderer64.dll	0	0	Steam overlay
+allow-module	gameoverlayrenderer.dll	0	0	Steam overlay
+allow-module	discordhook64.dll	0	0	Discord hook
+allow-module	discordhook.dll	0	0	Discord hook
+allow-module	nvspcap64.dll	0	0	NVIDIA capture
+allow-module	nvspcap.dll	0	0	NVIDIA capture
+allow-module	rtsshooks64.dll	0	0	RivaTuner hooks
+allow-module	rtsshooks.dll	0	0	RivaTuner hooks
+allow-module	graphics-hook64.dll	0	0	OBS graphics hook
+allow-module	graphics-hook32.dll	0	0	OBS graphics hook
+allow-module	overlay.x64.dll	0	0	Medal overlay
+allow-module	overlay.x86.dll	0	0	Medal overlay
+
+# ---- trusted signers ----------------------------------------------------
+allow-signer	microsoft windows	0	0	Microsoft
+allow-signer	microsoft corporation	0	0	Microsoft
+
+# ---- known-bad hashes ---------------------------------------------------
+# Add production hashes here, one per line. The agent only hashes processes
+# outside the Windows directory when at least one hash rule exists.
+# hash	0000000000000000000000000000000000000000000000000000000000000000	5	100	Example only

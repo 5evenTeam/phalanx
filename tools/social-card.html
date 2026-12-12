@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1200, initial-scale=1">
+  <title>Phalanx social card</title>
+  <link rel="stylesheet" href="../site/assets/styles.css">
+  <style>
+    html, body {
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      overflow: hidden;
+      background: #06080b;
+    }
+
+    body::before {
+      mask-image: none;
+      -webkit-mask-image: none;
+      background-size: 48px 48px;
+      opacity: 0.8;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      width: 1200px;
+      height: 630px;
+      padding: 58px 68px 48px;
+      background:
+        radial-gradient(ellipse 50% 60% at 85% 0%, rgba(199, 255, 74, 0.13), transparent 62%),
+        radial-gradient(ellipse 40% 50% at 8% 18%, rgba(92, 225, 255, 0.09), transparent 62%);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brandline {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brandline img {
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(166, 194, 209, 0.22);
+      border-radius: 14px;
+    }
+
+    .brandline .name {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    .brandline .sub {
+      margin-top: 3px;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tag {
+      padding: 7px 12px;
+      border: 1px solid rgba(199, 255, 74, 0.3);
+      border-radius: 6px;
+      color: var(--acid);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .middle {
+      align-self: center;
+      padding: 8px 0 18px;
+    }
+
+    h1 {
+      max-width: 920px;
+      font-size: 5.35rem;
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+    }
+
+    h1 .accent {
+      color: var(--acid);
+    }
+
+    .lead {
+      max-width: 720px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(166, 194, 209, 0.16);
+    }
+
+    .stats {
+      display: flex;
+      gap: 34px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 1.45rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 2px;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .url {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div class="brandline">
+        <img src="../site/assets/mark.svg" alt="">
+        <div>
+          <div class="name">PHALANX</div>
+          <div class="sub">Windows client integrity stack</div>
+        </div>
+      </div>
+      <span class="tag">authorized use only</span>
+    </div>
+    <div class="middle">
+      <h1>Ten layers.<br><span class="accent">One evidence trail.</span></h1>
+      <p class="lead">Process, handle, memory, hook, thread, and kernel inspection for Windows games — with telemetry that explains the finding.</p>
+    </div>
+    <div class="bottom">
+      <div class="stats">
+        <div class="stat"><strong>10</strong><span>layers</span></div>
+        <div class="stat"><strong>180</strong><span>rules</span></div>
+        <div class="stat"><strong>6k+</strong><span>lines</span></div>
+        <div class="stat"><strong>5/5</strong><span>smoke tests</span></div>
+      </div>
+      <div class="url">5eveteam.github.io/phalanx</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy &amp; Cookies — Phalanx</title>
+  <meta name="description" content="Phalanx privacy and cookie policy: the static site uses one essential consent preference, no analytics, advertising, or third-party trackers.">
+  <meta name="theme-color" content="#06080b">
+  <link rel="canonical" href="https://5eveteam.github.io/phalanx/privacy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Phalanx">
+  <meta property="og:title" content="Privacy &amp; Cookies — Phalanx">
+  <meta property="og:description" content="What this site stores, what it does not, and how operator-run telemetry differs.">
+  <meta property="og:url" content="https://5eveteam.github.io/phalanx/privacy.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/consent.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-glow" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Phalanx home">
+        <img src="assets/mark.svg" width="35" height="35" alt="">
+        <span class="brand-name">PHALANX</span>
+        <span class="brand-tag">/ PRIVACY</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
+        <a href="index.html#layers">Layers</a>
+        <a href="index.html#architecture">Architecture</a>
+        <a href="docs/index.html">Docs</a>
+        <a href="https://github.com/5evenTeam/phalanx/wiki">Wiki</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/5evenTeam/phalanx" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary btn-sm" href="docs/index.html#quick-start">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap legal-wrap">
+      <header class="legal-head">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Legal · privacy</p>
+        <h1>Privacy &amp; Cookies</h1>
+        <p>Effective 12 December 2026 · This policy covers the Phalanx website. Self-hosted collectors are operated by you, not by this site.</p>
+      </header>
+
+      <nav class="legal-toc" aria-label="Contents">
+        <a href="#short">Short version</a>
+        <a href="#site">What this site stores</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#hosting">Hosting</a>
+        <a href="#telemetry">Agent telemetry</a>
+        <a href="#bases">Legal bases</a>
+        <a href="#rights">Your rights</a>
+        <a href="#security">Security</a>
+        <a href="#children">Children</a>
+        <a href="#changes">Changes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="legal-body">
+        <h2 id="short">1. The short version</h2>
+        <p>This is a static documentation website. It does not run analytics, advertising, fingerprinting, or third-party trackers. It stores one first-party preference so the cookie notice does not reappear.</p>
+        <p>The Phalanx agent does not upload anything by default. If an operator configures a webhook, the agent sends evidence to that operator's collector. This website never receives that data.</p>
+
+        <h2 id="site">2. What this site stores</h2>
+        <p>When you choose an option in the cookie notice, the site stores the following on your device:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Storage</th><th>Name</th><th>Value</th><th>Lifetime</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>First-party cookie</td><td><code>phalanx_consent</code></td><td><code>all</code> or <code>essential</code></td><td>180 days</td><td>Remember that you answered the notice</td></tr>
+              <tr><td>Local storage</td><td><code>phalanx_consent_v1</code></td><td>JSON <code>{choice, ts}</code></td><td>Until cleared</td><td>Fallback copy of the same preference</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>No account, email address, name, or payment information is collected by this site. The site does not load third-party fonts, scripts, images, or embeds.</p>
+
+        <h2 id="cookies">3. Cookie policy</h2>
+        <p>The site uses <strong>strictly necessary storage only</strong>. The consent preference is necessary to honor your choice and to avoid showing the notice on every page. It is not used for analytics, profiling, advertising, or cross-site tracking.</p>
+        <p>The notice offers two labels: <strong>Accept</strong> and <strong>Essential only</strong>. Because there are currently no optional cookies, both choices record the notice preference; they do not enable different third-party processing. If optional categories are added later, they will require a fresh choice and will not load before consent.</p>
+        <p>You can reopen the control at any time from the footer link <button class="link-btn" type="button" data-cookie-settings>Cookie settings</button>, or clear site data in your browser. Clearing storage will make the notice appear again.</p>
+
+        <h2 id="hosting">4. Hosting and server logs</h2>
+        <p>This site is served by GitHub Pages. GitHub may process technical request data — such as IP address, user agent, and requested URL — to deliver the site, maintain security, and produce aggregate traffic statistics. That processing is governed by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub's Privacy Statement</a>, not by Phalanx.</p>
+        <p>The repository, issues, and wiki are hosted on GitHub. Anything you post publicly there is visible to others and may be indexed by search engines. Do not post personal data, credentials, or confidential game-security details in a public issue.</p>
+
+        <h2 id="telemetry">5. Agent and collector telemetry</h2>
+        <p>Phalanx is self-hosted software. The agent writes JSONL locally by default. It sends data only when an operator passes <code>--webhook</code>. The operator who runs the collector is the controller of that data and is responsible for notices, lawful basis, access control, retention, and deletion.</p>
+        <p>A typical event can contain:</p>
+        <ul>
+          <li>the operator-supplied player or session identifier;</li>
+          <li>the protected image name and process id;</li>
+          <li>process names and filesystem paths observed during a scan;</li>
+          <li>Authenticode signer names and driver names;</li>
+          <li>memory addresses, protection flags, and rule identifiers;</li>
+          <li>timestamps and the random per-run session GUID.</li>
+        </ul>
+        <p>The agent does not capture keystrokes, screenshots, window titles, microphone or camera data, or network payloads. It reads only the protected process and host metadata needed for the detections described in the documentation.</p>
+        <p>If you deploy a collector, minimize the data you retain, restrict the SQLite file and HTTP endpoints, use TLS, rotate tokens, and publish a player-facing notice that matches your jurisdiction.</p>
+
+        <h2 id="bases">6. Legal bases</h2>
+        <p>Where the GDPR or UK GDPR applies, the site relies on:</p>
+        <ul>
+          <li><strong>Legitimate interests</strong> in serving a static site securely and remembering a necessary user preference;</li>
+          <li><strong>Consent</strong> for any optional storage category, if one is introduced. The current site has no optional category.</li>
+        </ul>
+        <p>Operator-run collectors require their own legal basis, which is not provided by this site.</p>
+
+        <h2 id="rights">7. Your rights</h2>
+        <p>Depending on where you live, you may have rights to access, correct, delete, restrict, or object to processing of personal data, and to data portability. This site holds no personal profile that can be retrieved by identity; the consent preference lives in your browser and can be cleared directly.</p>
+        <p>For data held in an operator's collector, contact that operator. For site questions, use the <a href="https://github.com/5evenTeam/phalanx/issues">project issue tracker</a> without including personal data.</p>
+
+        <h2 id="security">8. Security</h2>
+        <p>The site is static and does not accept user accounts or payment data. No method of transmission or storage is completely secure. Do not send secrets or personal data through public issues. If you find a security issue in the project, follow the <a href="https://github.com/5evenTeam/phalanx/blob/main/SECURITY.md">security policy</a> instead of opening a public exploit report.</p>
+
+        <h2 id="children">9. Children</h2>
+        <p>The site and project are not directed to children under 16. Do not submit personal data if you are below the digital-consent age in your jurisdiction.</p>
+
+        <h2 id="changes">10. Changes</h2>
+        <p>This policy may be updated when the site's storage or hosting changes. The effective date at the top of the page will change. Material changes will be reflected in the repository history.</p>
+
+        <h2 id="contact">11. Contact</h2>
+        <p>Privacy questions can be raised through the <a href="https://github.com/5evenTeam/phalanx/issues">project issue tracker</a>. Do not include personal data, credentials, or confidential information in a public issue.</p>
+
+        <div class="legal-note"><strong>Plain-language note.</strong> This policy describes the shipped site and agent behavior. If you deploy Phalanx in a commercial game, your own privacy notice and data-processing agreements are required. Have qualified counsel review them.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Phalanx home">
+            <img src="assets/mark.svg" width="35" height="35" alt="">
+            <span class="brand-name">PHALANX</span>
+          </a>
+          <p>Client-side anti-cheat built as an evidence pipeline: observe, score, correlate, decide.</p>
+          <span class="footer-status">Reference implementation · Windows 11 x64</span>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="docs/index.html">Documentation</a>
+          <a href="docs/index.html#quick-start">Quick start</a>
+          <a href="docs/index.html#cli">CLI reference</a>
+          <a href="https://github.com/5evenTeam/phalanx/wiki">Wiki</a>
+        </div>
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="https://github.com/5evenTeam/phalanx" rel="noopener">GitHub</a>
+          <a href="https://github.com/5evenTeam/phalanx/issues" rel="noopener">Issues</a>
+          <a href="https://github.com/5evenTeam/phalanx/blob/main/docs/detection-matrix.md" rel="noopener">Detection matrix</a>
+          <a href="https://github.com/5evenTeam/phalanx/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms of service</a>
+          <a href="privacy.html">Privacy &amp; cookies</a>
+          <a href="privacy.html#cookies">Cookie policy</a>
+          <button class="link-btn" type="button" data-cookie-settings>Cookie settings</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 5evenTeam. All rights reserved.</span>
+        <span>Built for authorized game-security testing. No warranty.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+build/
+bin/
+*.user
+*.suo
+*.log
+*.err
+*.jsonl
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

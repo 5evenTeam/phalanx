@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Phalanx</title>
+  <rect width="64" height="64" rx="14" fill="#0b1015"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#26333d" stroke-width="1.5"/>
+  <path d="M15 47V32h6v15h-6Zm14 0V23h6v24h-6Zm14 0V13h6v34h-6Z" fill="#c7ff4a"/>
+  <path d="M12 52h40" stroke="#5ce1ff" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+</svg>
