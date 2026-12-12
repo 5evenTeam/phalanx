@@ -11,6 +11,7 @@ on:
     paths:
       - "site/**"
       - "tools/check_site.py"
+  workflow_dispatch:
 
 permissions:
   contents: read
