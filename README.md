@@ -378,3 +378,9 @@ server\                stdlib Python collector and dashboard
 tests\                 benign target and handle holder
 docs\                  detection matrix and telemetry reference
 ```
+
+
+## Warning
+
+
+Do Not Use This In Real Games!
